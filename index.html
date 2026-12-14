@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: put your name here -->
+<title>Your Name | Finance Researcher, Durham University</title>
+<meta name="description" content="Academic website of Your Name, PhD researcher in Finance at Durham University Business School: empirical asset pricing, factor investing and portfolio performance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d1f24; --muted:#5b616b; --line:#e4e2e6; --bg:#fbfaf8; --card:#ffffff;
+    --accent:#68246D; --accent-soft:#f3ecf4; --gold:#B08D57;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+  a{color:var(--accent)}
+  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.25;margin:0 0 .6em}
+  h2{font-size:1.75rem}
+  h3{font-size:1.2rem}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(251,250,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:"Source Serif 4",serif;font-weight:600;font-size:1.1rem;color:var(--ink);text-decoration:none}
+  nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:.92rem;font-weight:500}
+  nav a:hover{color:var(--accent)}
+  @media(max-width:760px){nav a{margin-left:12px;font-size:.82rem} nav a.hide-sm{display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center}
+  .hero img{width:260px;height:320px;object-fit:cover;border-radius:6px;box-shadow:0 10px 30px rgba(40,20,45,.12)}
+  .hero h1{font-size:2.6rem;margin-bottom:.15em}
+  .role{color:var(--accent);font-weight:600;margin:0 0 1rem}
+  .lead{font-size:1.08rem;color:#33363d;max-width:600px}
+  .btns{margin-top:1.4rem;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:10px 18px;border-radius:4px;font-weight:500;font-size:.93rem;text-decoration:none;border:1px solid var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{color:var(--accent);background:transparent}
+  .btn:hover{opacity:.88}
+  @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero img{margin:0 auto;width:200px;height:250px}.lead{margin:0 auto}.btns{justify-content:center}.hero h1{font-size:2.1rem}}
+
+  /* highlights */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+  .stat b{display:block;font-family:"Source Serif 4",serif;font-size:2rem;color:var(--accent);line-height:1.1}
+  .stat span{color:var(--muted);font-size:.9rem}
+  @media(max-width:760px){.stats{grid-template-columns:1fr}}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  section.alt{background:#fff}
+  .kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:var(--gold);font-weight:600;margin-bottom:.4rem}
+
+  /* research */
+  .paper{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:26px 28px;margin-bottom:18px}
+  .paper .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:3px;margin-bottom:.7rem}
+  .paper p{margin:.4rem 0;color:#33363d}
+  .paper .links a{margin-right:16px;font-size:.92rem;font-weight:500}
+
+  /* performance */
+  .sample-note{background:#fff7e6;border:1px solid #f0d9a8;color:#7a5a12;padding:10px 14px;border-radius:4px;font-size:.88rem;margin-bottom:18px}
+  .chart-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+  .chart-box{position:relative;height:380px}
+  .toggle{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .toggle button{font:inherit;font-size:.85rem;padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;color:var(--muted)}
+  .toggle button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:.93rem;background:#fff}
+  th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+  .tbl-wrap{overflow-x:auto}
+  .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:middle}
+  .fine{color:var(--muted);font-size:.82rem;margin-top:14px}
+
+  /* teaching */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 24px}
+  .card ul{padding-left:1.1rem;margin:.4rem 0 0}
+  .card li{margin:.25rem 0}
+  .quote{font-family:"Source Serif 4",serif;font-size:1.15rem;color:var(--accent);margin:0}
+
+  /* contact */
+  .contact-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .contact-list li{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+  .contact-list small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+
+  footer{padding:28px 0;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Your Name</a>
+    <nav>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#research">Research</a>
+      <a href="#performance">Performance</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <img src="images/profile.jpg" alt="Portrait of Your Name">
+    <div>
+      <h1>Your Name</h1>
+      <p class="role">PhD Researcher in Finance · Durham University Business School</p>
+      <p class="lead">I work on empirical asset pricing and factor investing. My research develops a new portfolio-sorting method that extends the Fama–French approach, with direct implications for how factor portfolios are built and evaluated in practice.</p>
+      <div class="btns">
+        <a class="btn primary" href="#performance">View portfolio performance</a>
+        <a class="btn ghost" href="files/CV.pdf">Download CV</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">About</div>
+    <h2>Researcher and educator</h2>
+    <p>I have ten years of experience in finance as a researcher and university educator, teaching in both Egypt and the United Kingdom. I am currently completing a PhD in Finance at Durham University, where my thesis focuses on improving the way characteristic-sorted portfolios are formed in empirical asset pricing.</p>
+    <div class="stats">
+      <div class="stat"><b>10+</b><span>years in finance research and teaching</span></div>
+      <div class="stat"><b>2</b><span>countries taught in: Egypt and the UK</span></div>
+      <div class="stat"><b>5 / 5</b><span>student teaching evaluation score</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="kicker">Research</div>
+    <h2>Current work</h2>
+
+    <div class="paper">
+      <span class="tag">Job market paper · Working paper</span>
+      <h3>Paper Title: A New Approach to Characteristic-Sorted Portfolios</h3>
+      <p><!-- EDIT: replace with your abstract -->This paper proposes a novel extension of the Fama–French sorting methodology for constructing factor portfolios. Using [data, sample period], I show that portfolios formed with the proposed method deliver [higher risk-adjusted returns / lower pricing errors] than standard Fama–French factors, with implications for factor investing and asset-pricing tests.</p>
+      <p class="links">
+        <a href="files/paper.pdf">PDF</a>
+        <a href="https://papers.ssrn.com/">SSRN</a>
+        <a href="#performance">Live performance</a>
+      </p>
+    </div>
+
+    <div class="paper">
+      <span class="tag">Work in progress</span>
+      <h3>Second Paper Title</h3>
+      <p>One or two sentences describing the question and approach.</p>
+    </div>
+
+    <p><strong>Research interests:</strong> empirical asset pricing · factor models · portfolio construction · factor investing · anomalies</p>
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section id="performance">
+  <div class="wrap">
+    <div class="kicker">Portfolio performance</div>
+    <h2>Proposed method vs. Fama–French</h2>
+    <p>Out-of-sample performance of long-short portfolios built with the proposed sorting method, compared with the standard Fama–French construction. Updated <span id="updated"></span>.</p>
+
+    <div id="sampleNote" class="sample-note" hidden>⚠ Sample data shown. Replace the numbers in <code>data.js</code> with your own results and set <code>isSample: false</code>.</div>
+
+    <div class="chart-card">
+      <div class="toggle">
+        <button data-view="cum" class="on">Growth of £1</button>
+        <button data-view="dd">Drawdown</button>
+      </div>
+      <div class="chart-box"><canvas id="perfChart" aria-label="Cumulative performance chart"></canvas></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table id="statsTable">
+        <thead><tr><th>Portfolio</th><th>Ann. return</th><th>Ann. volatility</th><th>Sharpe ratio</th><th>Max drawdown</th><th>Total return</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="fine">Statistics are computed from monthly returns. Past performance does not guarantee future results. This page reports academic research and is not investment advice.</p>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching" class="alt">
+  <div class="wrap">
+    <div class="kicker">Teaching</div>
+    <h2>Teaching experience</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>United Kingdom</h3>
+        <p class="quote">Student evaluation: 5 / 5</p>
+        <ul>
+          <li>Module name, Durham University Business School (years)</li>
+          <li>Module name (years)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Egypt</h3>
+        <ul>
+          <li>Course name, University name (years)</li>
+          <li>Course name, University name (years)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="kicker">Contact</div>
+    <h2>Get in touch</h2>
+    <ul class="contact-list">
+      <li><small>Email</small><a href="mailto:your.name@durham.ac.uk">your.name@durham.ac.uk</a></li>
+      <li><small>Address</small>Durham University Business School, Mill Hill Lane, Durham DH1 3LB, UK</li>
+      <li><small>Profiles</small><a href="https://scholar.google.com/">Google Scholar</a> · <a href="https://papers.ssrn.com/">SSRN</a> · <a href="https://www.linkedin.com/">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Your Name · Durham University Business School · Content is for academic purposes only and does not constitute investment advice.</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const D = window.PERFORMANCE;
+  if(!D) return;
+  document.getElementById('updated').textContent = D.lastUpdated || '';
+  if(D.isSample) document.getElementById('sampleNote').hidden = false;
+
+  const rfM = Math.pow(1 + (D.riskFreeAnnual||0), 1/12) - 1;
+  const pct = x => (x*100).toFixed(1) + '%';
+
+  const computed = D.series.map(s => {
+    const r = s.returns;
+    let w = 1, peak = 1, mdd = 0; const cum = [], dd = [];
+    r.forEach(x => { w *= (1 + x); peak = Math.max(peak, w); const d = w/peak - 1; mdd = Math.min(mdd, d); cum.push(+w.toFixed(4)); dd.push(+(d*100).toFixed(2)); });
+    const n = r.length, mean = r.reduce((a,b)=>a+b,0)/n;
+    const sd = Math.sqrt(r.reduce((a,b)=>a+(b-mean)**2,0)/(n-1));
+    const annRet = Math.pow(w, 12/n) - 1;
+    const annVol = sd*Math.sqrt(12);
+    const sharpe = ((mean - rfM)/sd)*Math.sqrt(12);
+    return {...s, cum, dd, annRet, annVol, sharpe, mdd, total: w-1};
+  });
+
+  const tb = document.querySelector('#statsTable tbody');
+  computed.forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><span class="swatch" style="background:${s.color||'#999'}"></span>${s.name}</td>
+      <td>${pct(s.annRet)}</td><td>${pct(s.annVol)}</td><td>${s.sharpe.toFixed(2)}</td><td>${pct(s.mdd)}</td><td>${pct(s.total)}</td>`;
+    tb.appendChild(tr);
+  });
+
+  if(typeof Chart === 'undefined') return;
+  Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+  Chart.defaults.color = '#5b616b';
+  const ctx = document.getElementById('perfChart');
+  const mk = key => computed.map((s,i) => ({
+    label: s.name, data: s[key], borderColor: s.color, backgroundColor: s.color,
+    borderWidth: i===0 ? 2.5 : 1.6, pointRadius: 0, tension: 0.15
+  }));
+  const chart = new Chart(ctx, {
+    type: 'line',
+    data: { labels: D.months, datasets: mk('cum') },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${chart._view==='dd' ? c.parsed.y.toFixed(1)+'%' : '£'+c.parsed.y.toFixed(2)}` } } },
+      scales: { x: { grid: { display:false }, ticks: { maxTicksLimit: 10 } },
+                y: { grid: { color:'#eeeceF' }, ticks: { callback: v => '£'+v.toFixed(2) } } }
+    }
+  });
+  chart._view = 'cum';
+  document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.toggle button').forEach(x => x.classList.toggle('on', x===b));
+    const v = b.dataset.view; chart._view = v;
+    chart.data.datasets = mk(v === 'dd' ? 'dd' : 'cum');
+    chart.options.scales.y.ticks.callback = v === 'dd' ? (t => t + '%') : (t => '£' + t.toFixed(2));
+    chart.update();
+  }));
+})();
+</script>
+</body>
+</html>
